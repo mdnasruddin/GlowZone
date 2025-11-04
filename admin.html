@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>GlowZone Admin</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header class="site-header"><div class="brand"><img src="assets/logo.svg" alt="" class="logo"><h1>GlowZone Admin</h1></div></header>
+  <main style="padding:20px;">
+    <h2>Products</h2>
+    <div id="admin-area">
+      <form id="product-form">
+        <input placeholder="Name" id="name"/><input placeholder="Price" id="price"/><input placeholder="Image path (eg: /assets/images/product-1.svg)" id="src"/><button type="submit">Add product</button>
+      </form>
+      <ul id="product-list"></ul>
+    </div>
+  </main>
+  <script>
+    async function load(){ const res = await fetch('/api/products'); const data = await res.json(); render(data); }
+    function render(items){ const ul = document.getElementById('product-list'); ul.innerHTML=''; items.forEach(i=>{ const li = document.createElement('li'); li.textContent = i.id + ' — ' + i.name + ' — ₹' + i.price; ul.appendChild(li); }); }
+    document.getElementById('product-form').addEventListener('submit', async e=>{ e.preventDefault(); const name=document.getElementById('name').value; const price=Number(document.getElementById('price').value); const src=document.getElementById('src').value; await fetch('/api/products',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,price,src})}); load(); });
+    load();
+  </script>
+</body>
+</html>
